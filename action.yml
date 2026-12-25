@@ -1,0 +1,21 @@
+name: "slopsquat-check"
+description: "Catch AI-hallucinated npm/PyPI packages, undeclared imports, and newly registered dependencies in CI."
+author: "Rasmi Ranjan Sahoo"
+inputs:
+  path:
+    description: "Directory to scan"
+    required: false
+    default: "."
+  online:
+    description: "Check live npm/PyPI registries for 404 and package age"
+    required: false
+    default: "true"
+runs:
+  using: "node20"
+  main: "dist/esm/cli.js"
+  args:
+    - "${{ inputs.path }}"
+    - "--online"
+    - "--strict"
+    - "--format"
+    - "github"
